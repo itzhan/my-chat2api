@@ -1,6 +1,7 @@
 services:
   app:
-    image: ghcr.io/basketikun/chatgpt2api:latest
+    # 锁定到服务器当前运行的镜像版本，确保 patches 兼容（与服务器一致）
+    image: ghcr.io/basketikun/chatgpt2api@sha256:d6e7cd0be016b1514428c1c42dd36879b43da1fd753846073a827d1c846f41b1
     container_name: chatgpt2api
     restart: unless-stopped
     ports:
