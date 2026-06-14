@@ -4,10 +4,15 @@ services:
     container_name: chatgpt2api
     restart: unless-stopped
     ports:
-      - "3000:80"
+      - "3015:80"
     volumes:
       - ./data:/app/data
       - ./config.json:/app/config.json
+      - ./patches/openai_v1_image_generations.py:/app/services/protocol/openai_v1_image_generations.py:ro
+      - ./patches/openai_v1_image_edit.py:/app/services/protocol/openai_v1_image_edit.py:ro
+      - ./patches/ai.py:/app/api/ai.py:ro
+      - ./patches/conversation.py:/app/services/protocol/conversation.py:ro
+      - ./patches/openai_backend_api.py:/app/services/openai_backend_api.py:ro
     environment:
       # 存储后端配置 (可选值: json, sqlite, postgres, git)
        - STORAGE_BACKEND=json
